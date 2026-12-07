@@ -96,7 +96,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     <>
       <Header />
       <main>
-        <article className="!mx-auto !w-full !max-w-[860px] !px-5 !pb-24 !pt-32 sm:!px-8 lg:!pt-40">
+        <article className="!mx-auto !w-full !max-w-[760px] !px-5 !pb-24 !pt-32 sm:!px-8 lg:!pt-40">
           <Breadcrumb items={breadcrumbItems} />
 
           <p className="!mt-11 !flex !flex-wrap !gap-x-5 !gap-y-2 !font-mono !text-[13px] !text-subtle">

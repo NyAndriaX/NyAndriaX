@@ -1,16 +1,52 @@
 @import "tailwindcss";
 
-:root {
+/* Dark theme, chosen with the toggle. Contrast on --bg: text 17:1, soft 14:1, muted 10:1, subtle 7:1. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #09090b;
-  --panel: #0f1013;
-  --panel-sunken: #0b0b0d;
-  --line: #1f2227;
-  --line-strong: #2c3037;
-  --text: #ecebe5;
-  --text-soft: #d7d6cf;
-  --text-muted: #9a9ca3;
-  --text-subtle: #80848d;
+  --panel: #101115;
+  --panel-sunken: #0c0c0f;
+  --line: #24272d;
+  --line-strong: #353943;
+  --text: #f0efe9;
+  --text-soft: #dcdbd4;
+  --text-muted: #b4b7be;
+  --text-subtle: #9a9ea8;
+  /* Text-colored accent and filled accent (buttons) differ so both stay readable in each theme. */
   --accent: #c8ff4d;
+  --accent-fill: #c8ff4d;
+  --on-accent: #09090b;
+  --header-bg: rgba(9, 9, 11, 0.88);
+  --overlay-bg: rgba(16, 17, 21, 0.96);
+  --shadow-color: rgba(0, 0, 0, 0.8);
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --selection: rgba(200, 255, 77, 0.3);
+}
+
+/*
+ * Light theme: the default. It applies on plain :root too, so the page is light even before the
+ * data-theme attribute is set (see the script in layout.tsx) or if JavaScript is disabled.
+ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --panel: #ffffff;
+  --panel-sunken: #f2f0e9;
+  --line: #e6e3d9;
+  --line-strong: #cfcabb;
+  --text: #15161a;
+  --text-soft: #2a2c33;
+  --text-muted: #484b54;
+  --text-subtle: #626670;
+  --accent: #3f6212;
+  --accent-fill: #c8ff4d;
+  --on-accent: #09090b;
+  --header-bg: rgba(250, 249, 245, 0.88);
+  --overlay-bg: rgba(255, 255, 255, 0.96);
+  --shadow-color: rgba(20, 20, 30, 0.28);
+  --grid-line: rgba(20, 20, 30, 0.05);
+  --selection: rgba(200, 255, 77, 0.6);
 }
 
 @theme inline {
@@ -31,14 +67,13 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 body {
   background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   color: var(--text);
   font-family: var(--font-inter), system-ui, sans-serif;
@@ -51,8 +86,8 @@ section[id] {
 }
 
 ::selection {
-  background: rgba(200, 255, 77, 0.3);
-  color: #fff;
+  background: var(--selection);
+  color: var(--text);
 }
 
 :focus-visible {
@@ -131,14 +166,14 @@ section[id] {
 }
 
 .btn-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #09090b;
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
   font-weight: 600;
 }
 
 .btn-primary:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-fill);
   filter: brightness(1.08);
 }
 
@@ -149,7 +184,7 @@ section[id] {
 
 .btn-accent-outline:hover {
   border-color: var(--accent);
-  background: rgba(200, 255, 77, 0.08);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .caret {
@@ -261,14 +296,15 @@ details.more:not([open]) .more-open {
 
 /* ---------- Blog article content ---------- */
 
+/* Long-form reading: brighter text than the rest of the site, 18px, comfortable line height. */
 .prose-article {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  line-height: 1.85;
+  color: var(--text-soft);
+  font-size: 1.125rem;
+  line-height: 1.8;
 }
 
 .prose-article > * + * {
-  margin-top: 1.4rem;
+  margin-top: 1.5rem;
 }
 
 .prose-article h2 {
@@ -338,7 +374,7 @@ details.more:not([open]) .more-open {
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   background: var(--panel);
-  color: var(--text-soft);
+  color: var(--text);
 }
 
 .prose-article pre {

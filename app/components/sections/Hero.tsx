@@ -79,7 +79,7 @@ export default function Hero() {
 
             <div
               aria-hidden="true"
-              className="!absolute !-right-3 !bottom-0 !left-0 !border !border-line-strong !bg-[rgba(15,16,19,0.96)] !shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] sm:!-left-16 sm:!-right-8"
+              className="!absolute !-right-3 !bottom-0 !left-0 !border !border-line-strong !bg-[color:var(--overlay-bg)] !shadow-[0_24px_60px_-20px_var(--shadow-color)] sm:!-left-16 sm:!-right-8"
             >
               <div className="!flex !items-center !gap-2 !border-b !border-line !px-3.5 !py-2.5 !font-mono !text-xs !text-subtle">
                 <span className="!h-2 !w-2 !rounded-full !bg-line-strong" />

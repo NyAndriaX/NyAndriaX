@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { navigationData } from "../../lib/data";
+import ThemeToggle from "../ui/ThemeToggle";
 
 const HOME_SECTION_IDS = ["home", "about", "expertise", "experience", "projects", "blog", "contact"];
 
@@ -76,7 +77,7 @@ export default function Header() {
 
   return (
     <header
-      className={`!fixed !left-0 !right-0 !top-0 !z-50 !border-b !border-line !bg-[rgba(9,9,11,0.88)] !backdrop-blur-md !transition-transform !duration-500 ${
+      className={`!fixed !left-0 !right-0 !top-0 !z-50 !border-b !border-line !bg-[color:var(--header-bg)] !backdrop-blur-md !transition-transform !duration-500 ${
         isHidden && !isMenuOpen ? "!-translate-y-full" : "!translate-y-0"
       }`}
     >
@@ -88,6 +89,7 @@ export default function Header() {
           <span className="!hidden !font-mono !text-[13px] !text-muted sm:!inline">~/tsilavina</span>
         </Link>
 
+        <div className="!flex !items-center !gap-3 lg:!gap-6">
         <nav aria-label="Navigation principale" className="!hidden lg:!block">
           <ul className="!flex !items-center !gap-7 !font-mono !text-[13px]">
             {navItems.map((item, index) => {
@@ -115,6 +117,8 @@ export default function Header() {
           </ul>
         </nav>
 
+        <ThemeToggle />
+
         <button
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
@@ -125,6 +129,7 @@ export default function Header() {
         >
           {isMenuOpen ? <FiX className="!h-5 !w-5" aria-hidden="true" /> : <FiMenu className="!h-5 !w-5" aria-hidden="true" />}
         </button>
+        </div>
       </div>
 
       {isMenuOpen ? (
