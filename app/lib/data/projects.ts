@@ -46,7 +46,7 @@ export const projectsData: ProjectItem[] = [
     id: "outillage-wordpress-ia",
     name: "Outillage WordPress assisté par IA",
     category: "Sécurité et automatisation · Tutodocteur",
-    period: "Depuis mars 2026",
+    period: "Depuis juin 2026",
     role: "Software Engineer",
     context:
       "Des outils pour sécuriser des sites WordPress compromis puis les relancer : détection de backdoors, sauvegardes centralisées et production de contenu assistée par l'IA.",
@@ -57,6 +57,22 @@ export const projectsData: ProjectItem[] = [
       "Scrapers Playwright et pipelines de données pour des bases de prospection.",
     ],
     stack: ["WordPress", "Divi", "Python", "Playwright", "n8n", "WP-CLI", "Wordfence"],
+  },
+  {
+    id: "plateforme-prospection-ia",
+    name: "Plateforme de prospection B2B assistée par IA",
+    category: "Stage de fin d'études · Datalia",
+    period: "Juin – octobre 2026",
+    role: "Software Engineer (stage, mémoire de Master 2)",
+    context:
+      "Plateforme web qui trouve des entreprises à partir d'une cible décrite en langage naturel, les fait analyser par un modèle de langage, puis gère la qualification, les campagnes d'emails et le suivi commercial. Réalisée pour valider le mémoire de Master 2 ILSI de l'ENI Fianarantsoa.",
+    achievements: [
+      "Collecte sur Google Maps, analyse par IA configurable (avec comportement de repli) et qualification des prospects.",
+      "Campagnes d'emails personnalisés, relances, tri des réponses et suivi du pipeline, dans le respect du RGPD.",
+      "Méthode Scrum en neuf sprints, conception modélisée en UML.",
+      "54 tests unitaires et d'intégration, neuf parcours de bout en bout, validation sur une mission réelle de prospection.",
+    ],
+    stack: ["Next.js", "TypeScript", "Prisma", "MySQL", "FastAPI", "Playwright", "Docker"],
   },
   {
     id: "autodashboard",
