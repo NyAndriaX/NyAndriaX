@@ -65,7 +65,15 @@ export interface SkillGroup {
   skills: string[];
 }
 
-export type SocialLinkKind = "email" | "whatsapp" | "linkedin" | "github" | "calendly" | "messenger" | "cv";
+export type SocialLinkKind =
+  | "email"
+  | "whatsapp"
+  | "linkedin"
+  | "github"
+  | "calendly"
+  | "messenger"
+  | "cv"
+  | "cv-online";
 
 export interface SocialLink {
   label: string;

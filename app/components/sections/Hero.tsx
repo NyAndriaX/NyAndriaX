@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ReactNode } from "react";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
-import { cvUrl, heroData, socialLinksData } from "../../lib/data";
+import { cvPdfUrl, heroData, socialLinksData } from "../../lib/data";
 
 function Str({ children }: { children: ReactNode }) {
   return (
@@ -47,7 +47,7 @@ export default function Hero() {
               Me contacter
               <FiArrowRight aria-hidden="true" />
             </a>
-            <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="btn">
+            <a href={cvPdfUrl} download className="btn">
               <FiDownload aria-hidden="true" />
               Télécharger CV
             </a>

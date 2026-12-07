@@ -18,4 +18,5 @@ export {
   contactTitle,
   contactDescription,
   cvUrl,
+  cvPdfUrl,
 } from "./contact";

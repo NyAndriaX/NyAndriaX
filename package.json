@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "blog:check": "node scripts/check-blog.mjs",
-    "prebuild": "node scripts/check-blog.mjs",
+    "cv:pdf": "node scripts/generate-cv-pdf.mjs",
+    "prebuild": "node scripts/check-blog.mjs && node scripts/check-cv-pdf.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -1,4 +1,12 @@
-import { cvUrl, contactDescription, contactEmail, contactPhone, contactTitle, socialLinksData } from "../../lib/data";
+import {
+  contactDescription,
+  contactEmail,
+  contactPhone,
+  contactTitle,
+  cvPdfUrl,
+  cvUrl,
+  socialLinksData,
+} from "../../lib/data";
 import { SocialLinkKind } from "../../types";
 
 /** Short detail shown on the right of each contact row. */
@@ -8,12 +16,19 @@ const ROW_DETAILS: Partial<Record<SocialLinkKind, string>> = {
   github: "NyAndriaX",
 };
 
+/** Pages of this site open in the same tab; external links open in a new one. */
+const isInternalPath = (href: string) => href.startsWith("/");
+
 /**
  * Contact section: headline, large email link and one row per channel.
  */
 export default function Contact() {
   const channelLinks = socialLinksData.filter((link) => link.kind !== "email");
-  const rows = [...channelLinks, { label: "Télécharger CV", href: cvUrl, kind: "cv" as SocialLinkKind }];
+  const rows = [
+    ...channelLinks,
+    { label: "Télécharger CV (PDF)", href: cvPdfUrl, kind: "cv" as SocialLinkKind },
+    { label: "Voir le CV en ligne", href: cvUrl, kind: "cv-online" as SocialLinkKind },
+  ];
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="!border-t !border-line !bg-sunken !py-20 md:!py-28">
@@ -41,15 +56,16 @@ export default function Contact() {
             <li key={row.label} className="!border-b !border-line">
               <a
                 href={row.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isInternalPath(row.href) ? undefined : "_blank"}
+                rel={isInternalPath(row.href) ? undefined : "noopener noreferrer"}
+                download={row.kind === "cv" ? "" : undefined}
                 className="row-link !flex !items-center !justify-between !gap-4 !py-5 !text-[17px]"
               >
                 <span className="row-title !transition-colors">{row.label}</span>
                 <span className="!flex !items-center !gap-2 !font-mono !text-sm !text-muted">
                   {ROW_DETAILS[row.kind]}
                   <span className="row-arrow" aria-hidden="true">
-                    {row.kind === "cv" ? "↓" : "↗"}
+                    {row.kind === "cv" ? "↓" : isInternalPath(row.href) ? "→" : "↗"}
                   </span>
                 </span>
               </a>

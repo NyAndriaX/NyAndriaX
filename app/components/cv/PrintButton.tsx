@@ -1,15 +1,16 @@
 "use client";
 
-import { FiDownload } from "react-icons/fi";
+import { FiPrinter } from "react-icons/fi";
 
 /**
- * Opens the browser print dialog: choosing "Save as PDF" there downloads the CV.
+ * Opens the browser print dialog. Useful on a computer; hidden on phones, where the PDF
+ * download button is the way to get the CV.
  */
 export default function PrintButton() {
   return (
-    <button type="button" onClick={() => window.print()} className="btn btn-primary !h-10 !px-5 !text-sm">
-      <FiDownload aria-hidden="true" />
-      Télécharger en PDF
+    <button type="button" onClick={() => window.print()} className="btn !h-10 !px-5 !text-sm max-sm:!hidden">
+      <FiPrinter aria-hidden="true" />
+      Imprimer
     </button>
   );
 }

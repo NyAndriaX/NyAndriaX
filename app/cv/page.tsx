@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Lato, Lobster } from "next/font/google";
 import Link from "next/link";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft, FiDownload } from "react-icons/fi";
 import CvDocument from "../components/cv/CvDocument";
 import PrintButton from "../components/cv/PrintButton";
+import { cvPdfUrl } from "../lib/data";
 import "./cv.css";
 
 const lato = Lato({
@@ -41,9 +42,21 @@ export default function CvPage() {
             className="!flex !items-center !gap-2 !font-mono !text-[13px] !text-muted hover:!text-accent"
           >
             <FiArrowLeft aria-hidden="true" />
-            Retour au portfolio
+            <span>
+              <span className="max-sm:!hidden">Retour au </span>portfolio
+            </span>
           </Link>
-          <PrintButton />
+          <div className="!flex !items-center !gap-3">
+            <PrintButton />
+            <a
+              href={cvPdfUrl}
+              download="CV-Tsilavina-Andriamahafaly.pdf"
+              className="btn btn-primary !h-10 !px-5 !text-sm"
+            >
+              <FiDownload aria-hidden="true" />
+              Télécharger le PDF
+            </a>
+          </div>
         </div>
       </div>
 

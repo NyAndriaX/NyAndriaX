@@ -392,6 +392,90 @@
   color: #222;
 }
 
+/* ---------- Phones and small screens: one readable column instead of the fixed A4 sheet ---------- */
+/* Screen only: printing and the PDF keep the A4 layout above. */
+
+@media screen and (max-width: 820px) {
+  .cv-scroll {
+    overflow-x: visible;
+    padding: 12px 12px 0;
+  }
+
+  #cv.cv-pages-list {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  #cv .cv-page {
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+    overflow: visible;
+  }
+
+  #cv .cv-template-base {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Page 2: experience and skills first, then languages, networks and interests. */
+  #cv .cv-template-base--pagex .colonneGauche {
+    order: 1;
+  }
+  #cv .cv-template-base--pagex .colonneDroite {
+    order: 2;
+  }
+
+  #cv .colonneGauche {
+    float: none;
+    width: 100%;
+    padding: 0 20px 12px;
+  }
+  #cv .colonneDroite {
+    float: none;
+    width: 100%;
+    min-height: 0;
+    padding-top: 24px;
+    padding-bottom: 12px;
+  }
+  #cv .colonneDroite .colonneContenu {
+    padding: 0 20px 8px;
+  }
+
+  /* Larger, easier to read text (the A4 sheet uses 11px). */
+  #cv * {
+    font-size: 14px;
+    line-height: 21px;
+  }
+  #cv .cv-bio.set-bio {
+    line-height: 1.45;
+  }
+  #cv .names .cv-username,
+  #cv .names .cv-username span {
+    font-size: 24px;
+    line-height: 29px;
+  }
+  #cv .names .cv-job-sought {
+    font-size: 22px;
+    line-height: 27px;
+  }
+  #cv .cv-information-line {
+    margin-top: 8px;
+  }
+  #cv .cv-information-line.EMAIL {
+    white-space: normal;
+    word-break: break-all;
+  }
+  #cv .cv-icon {
+    top: 2px;
+  }
+  #cv .percent {
+    margin: 8px 0;
+  }
+}
+
 /* ---------- Print: exactly one A4 sheet per page, with the dark column ---------- */
 
 @media print {
