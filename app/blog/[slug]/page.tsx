@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "../../components";
-import { formatPostDate, getAllPosts, getPostBySlug } from "../../lib/blog";
+import Breadcrumb from "../../components/blog/Breadcrumb";
+import RelatedPosts from "../../components/blog/RelatedPosts";
+import TableOfContents from "../../components/blog/TableOfContents";
+import { formatPostDate, getAllPosts, getCategory, getPostBySlug, getRelatedPosts } from "../../lib/blog";
 import { SITE_NAME, SITE_URL } from "../../lib/site";
 
 interface ArticlePageProps {
@@ -24,17 +27,20 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const url = `/blog/${post.slug}`;
 
   return {
-    title: post.title,
+    // Absolute: no site-name suffix, so the keyword stays first and the title fits in search results.
+    title: { absolute: post.title },
     description: post.description,
     alternates: { canonical: url },
-    keywords: post.tags,
+    keywords: [post.keyword, ...post.tags].filter(Boolean),
     openGraph: {
       type: "article",
       url,
       title: post.title,
       description: post.description,
       publishedTime: post.date,
+      modifiedTime: post.updated,
       authors: [SITE_NAME],
+      section: getCategory(post.category)?.name,
       tags: post.tags,
     },
     robots: post.draft ? { index: false, follow: false } : { index: true, follow: true },
@@ -46,16 +52,44 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const category = getCategory(post.category);
+  const relatedPosts = getRelatedPosts(post);
+  const articleUrl = `${SITE_URL}/blog/${post.slug}`;
+
+  const breadcrumbItems = [
+    { label: "Accueil", href: "/" },
+    { label: "Blog", href: "/blog" },
+    ...(category ? [{ label: category.name, href: `/blog/categorie/${category.slug}` }] : []),
+    { label: post.title },
+  ];
+
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    inLanguage: "fr",
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    author: { "@id": `${SITE_URL}/#person` },
-    keywords: post.tags.join(", "),
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        inLanguage: "fr",
+        image: [`${SITE_URL}/profil.jpeg`],
+        mainEntityOfPage: articleUrl,
+        articleSection: category?.name,
+        keywords: [post.keyword, ...post.tags].filter(Boolean).join(", "),
+        author: { "@id": `${SITE_URL}/#person` },
+        publisher: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.label,
+          ...(item.href ? { item: `${SITE_URL}${item.href === "/" ? "" : item.href}` } : {}),
+        })),
+      },
+    ],
   };
 
   return (
@@ -63,11 +97,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <Header />
       <main>
         <article className="!mx-auto !w-full !max-w-[860px] !px-5 !pb-24 !pt-32 sm:!px-8 lg:!pt-40">
-          <Link href="/blog" className="!font-mono !text-[13.5px] !text-accent hover:!underline">
-            ← Tous les articles
-          </Link>
+          <Breadcrumb items={breadcrumbItems} />
 
           <p className="!mt-11 !flex !flex-wrap !gap-x-5 !gap-y-2 !font-mono !text-[13px] !text-subtle">
+            {category ? (
+              <Link href={`/blog/categorie/${category.slug}`} className="!text-accent hover:!underline">
+                {category.name}
+              </Link>
+            ) : null}
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             <span>{post.readingMinutes} min de lecture</span>
             {post.draft ? <span className="!text-accent">brouillon · visible en local uniquement</span> : null}
@@ -90,6 +127,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </ul>
           ) : null}
 
+          <div className="!mt-10">
+            <TableOfContents headings={post.headings} />
+          </div>
+
           <hr className="!my-12 !border-0 !border-t !border-line-strong" />
 
           {/* Markdown comes from files committed in this repository, so it is trusted content. */}
@@ -101,6 +142,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               Un projet en tête ? Me contacter →
             </Link>
           </div>
+
+          <RelatedPosts posts={relatedPosts} category={category} />
         </article>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />

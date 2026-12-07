@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { BlogPostMeta, formatPostDate } from "../../lib/blog";
+import { BlogPostMeta, formatPostDate, getCategory } from "../../lib/blog";
 
 interface PostRowProps {
   post: BlogPostMeta;
 }
 
 /**
- * One blog entry shown as a changelog-style row: date, title, description and tags.
+ * One blog entry shown as a changelog-style row: date, category, title, description and tags.
  */
 export default function PostRow({ post }: PostRowProps) {
+  const category = getCategory(post.category);
+
   return (
     <li className="!border-b !border-line">
       <Link
@@ -21,6 +23,7 @@ export default function PostRow({ post }: PostRowProps) {
           {post.readingMinutes} min de lecture
         </span>
         <span className="!min-w-0 !flex-[1_1_380px]">
+          {category ? <span className="!mb-2 !block !font-mono !text-[12.5px] !text-accent">{category.name}</span> : null}
           <span className="row-title !block !font-display !text-[32px] !leading-[1.15] !tracking-tight !transition-colors">
             {post.title}
           </span>

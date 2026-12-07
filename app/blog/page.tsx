@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Footer, Header, ScrollReveal } from "../components";
+import Breadcrumb from "../components/blog/Breadcrumb";
+import CategoryNav from "../components/blog/CategoryNav";
 import PostRow from "../components/blog/PostRow";
 import { getAllPosts } from "../lib/blog";
 
 const BLOG_DESCRIPTION =
-  "Notes techniques et retours d'expérience de Tsilavina Henintsoa Andriamahafaly sur le développement web et mobile.";
+  "Notes techniques et retours d'expérience de Tsilavina Henintsoa Andriamahafaly sur Next.js, WordPress, l'automatisation et le développement web et mobile.";
 
 export function generateMetadata(): Metadata {
   const hasPosts = getAllPosts().length > 0;
@@ -27,9 +28,7 @@ export default function BlogPage() {
     <>
       <Header />
       <main className="!mx-auto !w-full !max-w-[1200px] !px-5 !pb-24 !pt-32 sm:!px-8 lg:!px-12 lg:!pt-40">
-        <Link href="/" className="!font-mono !text-[13.5px] !text-accent hover:!underline">
-          ← Accueil
-        </Link>
+        <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Blog" }]} />
 
         <p className="section-label !mt-12">{"// blog"}</p>
         <h1 className="!mt-7 !font-display !text-6xl !leading-none !tracking-tight md:!text-[84px]">
@@ -37,7 +36,11 @@ export default function BlogPage() {
         </h1>
         <p className="!mt-6 !max-w-xl !text-lg !leading-[1.7] !text-muted">{BLOG_DESCRIPTION}</p>
 
-        <div className="!mt-14 !border-t !border-line-strong">
+        <div className="!mt-10">
+          <CategoryNav />
+        </div>
+
+        <div className="!mt-10 !border-t !border-line-strong">
           {posts.length > 0 ? (
             <ul>
               {posts.map((post) => (

@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "nextjs-react",
+    "name": "Next.js & React",
+    "description": "Next.js et React en production : App Router, internationalisation, performance, SEO technique et retours d'expérience concrets.",
+    "intro": "Next.js et React sont au cœur de mon travail quotidien. Ces articles partagent ce que j'apprends en production : architecture avec l'App Router, internationalisation, formatage des données, tests et pièges qui ne se voient qu'une fois l'application en ligne."
+  },
+  {
+    "slug": "wordpress-securite",
+    "name": "WordPress & Sécurité",
+    "description": "Sécuriser, nettoyer et relancer un site WordPress : détection de backdoors, sauvegardes, durcissement, Divi et génération de contenu.",
+    "intro": "WordPress reste la cible numéro un des attaques. Ces articles expliquent comment détecter une compromission, sauvegarder avant d'intervenir, durcir un site et le relancer proprement, avec Divi et des outils d'automatisation."
+  },
+  {
+    "slug": "automatisation-ia",
+    "name": "Automatisation & IA",
+    "description": "Automatiser avec n8n, Playwright et des agents IA : publication de contenu, scraping, pipelines de données et outils internes.",
+    "intro": "Automatiser, c'est gagner du temps sans perdre le contrôle. Ces articles couvrent n8n, le scraping avec Playwright, les agents IA et les pipelines de données, avec une règle constante : un humain relit avant que ça parte en production."
+  },
+  {
+    "slug": "mobile",
+    "name": "Mobile",
+    "description": "Développement mobile avec React Native et Flutter : architecture, choix techniques, publication sur les stores et retours d'expérience.",
+    "intro": "React Native ou Flutter : chaque choix a ses compromis. Ces articles partagent mes retours sur l'architecture, les performances et la mise en production d'applications mobiles."
+  },
+  {
+    "slug": "backend-donnees",
+    "name": "Backend & Données",
+    "description": "Backend Node.js, NestJS, Prisma et PostgreSQL : API, paiements Stripe, facturation et fiabilité des données en production.",
+    "intro": "Un backend fiable se juge sur ses cas limites : paiements, facturation, exports, fuseaux horaires. Ces articles détaillent les choix et les pièges autour de Node.js, NestJS, Prisma, PostgreSQL et Stripe."
+  }
+]
