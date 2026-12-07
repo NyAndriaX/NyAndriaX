@@ -1,0 +1,434 @@
+/*
+ * /cv: printable CV on two A4 pages.
+ * The rules inside #cv reproduce the layout of the CV hosted on cvdesignr (columns, colors, type sizes)
+ * so both look the same. They are all scoped under #cv and do not affect the rest of the site.
+ */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+/* ---------- Page around the sheets (screen only) ---------- */
+
+.cv-viewport {
+  min-height: 100vh;
+  padding-bottom: 48px;
+  background: var(--panel-sunken);
+}
+
+.cv-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+}
+
+.cv-scroll {
+  overflow-x: auto;
+  padding: 24px 16px 0;
+}
+
+/* ---------- The CV itself ---------- */
+
+#cv.cv-pages-list {
+  width: 793px;
+  margin: 0 auto;
+}
+
+#cv .cv-page {
+  position: relative;
+  width: 793px;
+  height: 29.7cm;
+  margin-bottom: 25px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+#cv * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-lato), "Lato", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+#cv b {
+  font-weight: bold !important;
+}
+#cv b * {
+  font-weight: bold !important;
+}
+
+#cv a {
+  color: inherit;
+  text-decoration: none;
+}
+#cv .cv-information-line a {
+  color: inherit;
+  text-decoration: none;
+}
+#cv .cv-information-line {
+  display: block;
+  margin-top: 5px;
+  padding-left: 25px;
+  position: relative;
+  word-wrap: break-word;
+  color: #fff;
+}
+#cv .cv-information-line.EMAIL {
+  white-space: nowrap;
+  word-break: normal;
+}
+#cv .cv-icon {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 17px;
+}
+#cv .cv-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+#cv .cv-page p span a {
+  color: inherit !important;
+  text-decoration: underline;
+}
+#cv .cv-page p a {
+  color: #00e !important;
+  text-decoration: underline;
+}
+#cv .cv-page .content-container p strong {
+  font-weight: bold;
+}
+#cv .cv-page .content-container p strong * {
+  font-weight: bold;
+}
+#cv .cv-page .content-container p u {
+  text-decoration: underline;
+}
+#cv .cv-page .content-container p {
+  margin: 0 !important;
+}
+#cv .cv-page .content-container p::before {
+  content: "";
+  display: inline-block;
+}
+#cv span.start-date,
+#cv span.end-date {
+  white-space: nowrap;
+}
+
+/* Two columns */
+#cv .cv-template-base {
+  position: relative;
+  min-width: 210mm;
+  min-height: 270mm;
+}
+#cv .colonneGauche {
+  padding-right: 25px;
+  padding-left: 38px;
+  float: left;
+  width: 510px;
+}
+#cv .colonneDroite .colonneContenu {
+  padding: 0 38px 8px 19px;
+}
+#cv .colonneDroite {
+  width: 283px;
+  padding-bottom: 19px;
+  padding-top: 25px;
+  min-height: 297mm;
+  float: right;
+  background-color: #333333;
+  color: #eeeeee;
+}
+#cv .colonneDroite.p2 {
+  padding-top: 0;
+}
+#cv .cv-template-base--pagex .colonneGauche,
+#cv .cv-template-base--pagex .colonneDroite .colonneContenu {
+  padding-top: 13px;
+}
+#cv .cv-photo {
+  display: block;
+  width: 189px;
+  height: 189px;
+  margin: 0 auto 15px auto;
+  border-radius: 1px;
+  position: relative;
+}
+
+/* Identity */
+#cv .names {
+  padding: 25px 11px 0 8px;
+  width: 100%;
+}
+#cv .names .name {
+  margin-bottom: 4px;
+  font-weight: lighter;
+  display: block;
+}
+/* The container carries the 23px size too, so the space between first and last name is as wide as the letters. */
+#cv .names .cv-username,
+#cv .names .cv-username span {
+  font-size: 23px;
+  line-height: 27px;
+  color: #222222;
+}
+#cv .names .cv-job-sought {
+  font-size: 25px;
+  line-height: 29px;
+  color: #c7c7c7;
+  font-weight: bold;
+}
+#cv .cv-bio.set-bio {
+  font-size: 110%;
+  line-height: 110%;
+  margin-top: 7px;
+  padding: 2px 2px 0 2px;
+  color: #777;
+}
+#cv .candidat-infos {
+  margin-top: 0;
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Blocks and titles */
+#cv .cv-rubrique,
+#cv .cv-block {
+  padding-top: 9px;
+}
+#cv .cv-block.block-csial {
+  padding-top: 11px;
+}
+#cv .cv-block-title {
+  padding: 15px 10px 2px 7px;
+  display: block;
+  font-weight: 700;
+  color: #e60068;
+}
+#cv .cv-block .cv-block-title {
+  padding-top: 9px;
+}
+#cv .cv-block-title .title-text,
+#cv .cv-block-title .title-text span {
+  font-size: 17px;
+  line-height: 21px;
+  font-family: var(--font-lobster), "Lobster", cursive;
+  font-weight: 400;
+}
+#cv .colonneDroite .cv-block-title {
+  color: #aaaaaa;
+  border-color: #aaaaaa;
+}
+#cv .cv-content {
+  padding: 0;
+  padding-bottom: 2px;
+}
+
+/* Lists */
+#cv ul {
+  margin: 0;
+  padding: 4px 0 2px 19px;
+  list-style: none;
+}
+#cv .colonneGauche ul {
+  color: #666666;
+}
+#cv ul li {
+  list-style-type: square;
+  padding: 0;
+  margin: 0 0 1px 0;
+}
+#cv ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* Education and experience */
+#cv .formation,
+#cv .pro-experience {
+  padding-left: 8px;
+  padding-top: 5px;
+}
+#cv .formation-date,
+#cv .experience-date {
+  color: #777;
+  display: inline;
+}
+#cv .formation-date::before,
+#cv .experience-date::before {
+  content: " / ";
+}
+#cv .formation-label,
+#cv .experience-label {
+  display: inline;
+  color: #000;
+  font-weight: 700;
+}
+#cv .formation-place,
+#cv .experience-place {
+  color: #444444;
+  display: inline;
+}
+#cv .formation-school,
+#cv .experience-company {
+  color: #e60068;
+}
+#cv .formation-content,
+#cv .experience-content {
+  width: auto;
+  float: none;
+}
+#cv .formation-details,
+#cv .experience-details {
+  color: #444444;
+  display: block;
+  font-size: 0.9em;
+  margin-top: 0;
+}
+#cv .formation .formation-details p,
+#cv .pro-experience .experience-details p {
+  margin-top: 5px;
+}
+#cv .formation .formation-details ul,
+#cv .pro-experience .experience-details ul {
+  padding-left: 18px;
+}
+
+/* Skills and languages */
+#cv .asset {
+  padding-left: 8px;
+  padding-top: 5px;
+}
+#cv .cv-asset-label {
+  display: inline;
+  font-weight: 700;
+  color: #222;
+  padding-right: 4px;
+}
+#cv .colonneGauche .cv-asset-label {
+  padding-right: 8px;
+}
+#cv .cv-asset-details {
+  color: #444444;
+  display: inline;
+}
+#cv .colonneGauche .cv-asset-details {
+  overflow: hidden;
+  display: block;
+}
+#cv .colonneGauche .cv-asset-details p {
+  display: block;
+}
+#cv .colonneDroite .cv-asset-label,
+#cv .colonneDroite .cv-asset-details,
+#cv .colonneDroite .info-line-title {
+  color: #eeeeee;
+}
+#cv .percent {
+  display: block;
+  height: 5px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  margin: 7px 0;
+  position: relative;
+  border-radius: 1px;
+}
+#cv .colonneGauche .percent {
+  width: 80%;
+}
+#cv .percent .set-p {
+  height: 5px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 1px;
+  background: #ed006b;
+}
+#cv .colonneGauche .percent .set-p {
+  background: #696969;
+}
+
+/* Social networks and interests */
+#cv .colonneDroite .block-csial .contenu {
+  padding-left: 8px;
+  padding-top: 5px;
+}
+#cv .nt-username {
+  display: inline-block;
+}
+#cv .nt-name.socnrk-icon {
+  height: 18px;
+  width: 18px;
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+}
+#cv .nt-name.socnrk-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+#cv .cv-info-line {
+  padding-left: 8px;
+  padding-top: 5px;
+}
+#cv .info-line-title {
+  display: inline;
+  padding-right: 4px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* ---------- Print: exactly one A4 sheet per page, with the dark column ---------- */
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .cv-viewport {
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .cv-toolbar,
+  .back-to-top {
+    display: none !important;
+  }
+  .cv-scroll {
+    overflow: visible;
+    padding: 0;
+  }
+  #cv.cv-pages-list {
+    width: auto;
+    margin: 0;
+  }
+  #cv .cv-page {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+  #cv .cv-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  #cv,
+  #cv * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

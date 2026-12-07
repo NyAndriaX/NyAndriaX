@@ -8,7 +8,8 @@ export const contactEmail = "tsilavinaandriamahafaly01@gmail.com";
 export const contactPhone = "+261 34 10 09 650";
 export const contactLocation = "Bemasoandro Itaosy, 102 Antananarivo, Madagascar";
 export const contactMapsUrl = "https://maps.app.goo.gl/qgNts2Te3m7s53oY6";
-export const cvUrl = "https://cvdesignr.com/p/637efe0b7a551";
+/** The CV is a page of this site (printable as PDF), no longer the one hosted on cvdesignr. */
+export const cvUrl = "/cv";
 
 export const contactTitle = "Disponible pour des missions freelance ciblées";
 export const contactDescription =
