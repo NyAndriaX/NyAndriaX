@@ -1,8 +1,6 @@
 /**
- * Type definitions for portfolio components
+ * Type definitions for portfolio data and components
  */
-
-import React from "react";
 
 export interface NavigationItem {
   id: string;
@@ -10,60 +8,69 @@ export interface NavigationItem {
   href: string;
 }
 
-export interface CompanyLogo {
-  id: string;
-  name: string;
-  logo: string;
-  alt: string;
-}
-
 export interface HeroContent {
-  name: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
   title: string;
+  summary: string;
+  availability: string;
+  stackStrip: string[];
 }
 
-export interface Experience {
+export interface ExperienceItem {
   id: string;
-  title: string;
   period: string;
-  location: string;
-  website: string;
-  websiteUrl: string;
-  description: string;
+  role: string;
+  company: string;
+  /** Work mode (e.g. "Full remote"), omitted when not specified */
+  mode?: string;
+  /** Marks the role as ongoing: highlights the timeline dot */
+  isCurrent?: boolean;
+  /** Short badge shown under the period (e.g. "HEAD → en cours") */
+  statusLabel?: string;
+  /** One-line context shown under the role */
+  note?: string;
+  highlights: string[];
   skills: string[];
-  logo: string;
 }
 
-export interface Project {
-  id: number;
-  title: string;
-  category: string;
-  filter: string;
-  image: string;
-  description: string;
-  url?: string;
-  screenshots?: string[];
-}
-
-export interface ProjectFilter {
+export interface ProjectItem {
   id: string;
-  label: string;
-  count: number;
+  name: string;
+  category: string;
+  period: string;
+  role: string;
+  context: string;
+  achievements: string[];
+  stack: string[];
+  url?: string;
 }
 
-export interface ExpertiseItem {
-  category: string;
+export type SkillGroupIcon =
+  | "frontend"
+  | "backend"
+  | "mobile"
+  | "database"
+  | "cloud"
+  | "quality"
+  | "wordpress"
+  | "automation"
+  | "advanced";
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  icon: SkillGroupIcon;
   skills: string[];
-  icon: React.ReactNode;
-  description: string;
-  underlineWord: string;
-  underlineColor: string;
 }
+
+export type SocialLinkKind = "email" | "whatsapp" | "linkedin" | "github" | "calendly" | "messenger" | "cv";
 
 export interface SocialLink {
   label: string;
-  icon: React.ReactNode;
   href: string;
+  kind: SocialLinkKind;
 }
 
 export interface Testimonial {
@@ -74,4 +81,3 @@ export interface Testimonial {
   avatar: string;
   bgColor: string;
 }
-

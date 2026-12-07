@@ -5,16 +5,17 @@
 
 export { heroData } from "./hero";
 export { navigationData } from "./navigation";
-export { technologiesData } from "./technologies";
 export { experienceData } from "./experience";
-export { projectsData, projectFilters, workDescription } from "./work";
-export { expertiseData } from "./expertise";
+export { projectsData, projectsIntro } from "./projects";
+export { skillGroupsData } from "./expertise";
 export { testimonialsData } from "./testimonials";
-export { 
-  socialLinksData, 
-  contactEmail, 
-  contactTitle, 
-  contactDescription 
+export {
+  socialLinksData,
+  contactEmail,
+  contactPhone,
+  contactLocation,
+  contactMapsUrl,
+  contactTitle,
+  contactDescription,
+  cvUrl,
 } from "./contact";
-export { logoText } from "./logo";
-

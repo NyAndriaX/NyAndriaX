@@ -1,48 +1,51 @@
-"use client";
-
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
 
 interface SectionLayoutProps {
   id: string;
+  /** Section number shown as "// 01" */
+  index: string;
+  /** Plain part of the heading */
+  title: string;
+  /** Italic part of the heading, rendered in a muted tone */
+  titleAccent?: string;
+  intro?: string;
   children: ReactNode;
-  className?: string;
-  backgroundColor?: string;
-  fullHeight?: boolean;
-  snapStart?: boolean;
-  snapEnd?: boolean;
-  autoHeight?: boolean;
+  /** Use the slightly darker background to alternate sections */
+  sunken?: boolean;
 }
 
 /**
- * SectionLayout component
- * Provides a consistent layout structure for all sections
- * Manages padding, max width, and responsive design
- * Sections are limited to screen height with internal scroll if content overflows
+ * Shared section wrapper: numbered label, serif heading and consistent spacing.
  */
 export default function SectionLayout({
   id,
+  index,
+  title,
+  titleAccent,
+  intro,
   children,
-  className = "",
-  backgroundColor = "#1a191d",
-  fullHeight = false,
-  snapStart = false,
-  snapEnd = false,
-  autoHeight = false,
+  sunken = false,
 }: SectionLayoutProps) {
-  const heightClass = autoHeight ? "min-h-screen" : "h-screen";
-  const overflowClass = autoHeight ? "" : "overflow-y-auto";
-  
   return (
     <section
       id={id}
-      data-animate-section="true"
-      className={`${heightClass} flex flex-col justify-start ${overflowClass} relative z-10 !py-8 sm:!py-12 md:!py-16 lg:!py-20 xl:!py-24 ${className}`}
-      style={{ backgroundColor }} // Section background color
+      aria-labelledby={`${id}-title`}
+      className={`!border-t !border-line !py-20 md:!py-28 ${sunken ? "!bg-sunken" : ""}`}
     >
-      <div className="!max-w-7xl !mx-auto !w-full !flex-1 !relative !z-10 !px-4 sm:!px-6 md:!px-12 lg:!px-16 xl:!px-20">
+      <div className="!mx-auto !w-full !max-w-[1200px] !px-5 sm:!px-8 lg:!px-12">
+        <div data-reveal className="reveal" style={{ "--reveal-delay": "0ms" } as CSSProperties}>
+          <p className="section-label">{`// ${index}`}</p>
+          <h2
+            id={`${id}-title`}
+            className="!mb-10 !mt-7 !font-display !text-5xl !leading-none !tracking-tight sm:!text-6xl md:!mb-14 md:!text-[68px]"
+          >
+            {title}
+            {titleAccent ? <em className="!text-muted"> {titleAccent}</em> : null}
+          </h2>
+          {intro ? <p className="!-mt-4 !mb-12 !max-w-2xl !text-lg !leading-relaxed !text-muted">{intro}</p> : null}
+        </div>
         {children}
       </div>
     </section>
   );
 }
-

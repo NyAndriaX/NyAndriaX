@@ -1,91 +1,61 @@
-"use client";
+import { cvUrl, contactDescription, contactEmail, contactPhone, contactTitle, socialLinksData } from "../../lib/data";
+import { SocialLinkKind } from "../../types";
 
-import { Col, Divider, Row, Space, Typography } from "antd";
-import { contactEmail, socialLinksData } from "../../lib/data";
+/** Short detail shown on the right of each contact row. */
+const ROW_DETAILS: Partial<Record<SocialLinkKind, string>> = {
+  whatsapp: contactPhone,
+  calendly: "Calendly · 30 min",
+  github: "NyAndriaX",
+};
 
 /**
- * Footer contact section.
+ * Contact section: headline, large email link and one row per channel.
  */
 export default function Contact() {
-  const { Title, Text, Link } = Typography;
-  const githubLink = socialLinksData.find((link) => link.label.toLowerCase() === "github")?.href ?? "#";
-  const linkedinLink = socialLinksData.find((link) => link.label.toLowerCase() === "linkedin")?.href ?? "#";
-  const mapsUrl = "https://maps.app.goo.gl/qgNts2Te3m7s53oY6";
-  const gmailComposeUrl =
-    "https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=tsilavinaandriamahafaly01@gmail.com";
-  const whatsappUrl = "https://web.whatsapp.com/send?phone=261341009650&text=Bonjour";
+  const channelLinks = socialLinksData.filter((link) => link.kind !== "email");
+  const rows = [...channelLinks, { label: "Télécharger CV", href: cvUrl, kind: "cv" as SocialLinkKind }];
 
   return (
-    <section
-      id="contact"
-      data-animate-section="true"
-      style={{ backgroundColor: "#1a202c", borderTop: "1px solid #2d3748" }}
-      className="!relative !z-10 !bg-[#1a202c] !py-12 md:!py-14"
-    >
-      <div className="!mx-auto !w-full !max-w-7xl !px-4 sm:!px-6 md:!px-10 lg:!px-12 xl:!px-16">
-        <Row gutter={[32, 28]}>
-          <Col xs={24} md={8}>
-            <Space direction="vertical" size={8}>
-              <Title level={5} className="!mb-0 !text-white">
-                Tsilavina Henintsoa ANDRIAMAHAFALY
-              </Title>
-              <Text className="!text-slate-300">Software Engineer | Full Stack Developer</Text>
-              <Link href={mapsUrl} target="_blank" rel="noopener noreferrer" className="!max-w-xs !text-slate-400 hover:!text-white">
-                Bemasoandro Itaosy, 102 Antananarivo, Madagascar
-              </Link>
-            </Space>
-          </Col>
+    <section id="contact" aria-labelledby="contact-title" className="!border-t !border-line !bg-sunken !py-20 md:!py-28">
+      <div className="!mx-auto !w-full !max-w-[1200px] !px-5 sm:!px-8 lg:!px-12">
+        <div data-reveal className="reveal">
+          <p className="section-label">{"// 06"}</p>
+          <h2
+            id="contact-title"
+            className="!mt-7 !max-w-[900px] !font-display !text-5xl !leading-none !tracking-tight sm:!text-6xl md:!text-[84px]"
+          >
+            {contactTitle.replace(" freelance ciblées", "")} <em className="!text-accent">freelance ciblées</em>
+          </h2>
+          <p className="!mt-7 !max-w-[620px] !text-lg !leading-[1.7] !text-muted">{contactDescription}</p>
 
-          <Col xs={24} md={8}>
-            <Space direction="vertical" size={6}>
-              <Title level={5} className="!mb-1 !text-white">
-                Liens
-              </Title>
-              <Link href={githubLink} target="_blank" rel="noopener noreferrer" className="!text-slate-300 hover:!text-white">
-                GitHub
-              </Link>
-              <Link href={linkedinLink} target="_blank" rel="noopener noreferrer" className="!text-slate-300 hover:!text-white">
-                LinkedIn
-              </Link>
-              <Link
-                href="https://cvdesignr.com/p/637efe0b7a551"
+          <a
+            href={`mailto:${contactEmail}`}
+            className="!mt-11 !inline-block !break-all !border-b-2 !border-accent !pb-1.5 !font-mono !text-base !text-foreground transition-colors hover:!text-accent sm:!text-2xl md:!text-[28px]"
+          >
+            {contactEmail}
+          </a>
+        </div>
+
+        <ul data-reveal className="reveal !mt-14 !max-w-[720px] !border-t !border-line-strong">
+          {rows.map((row) => (
+            <li key={row.label} className="!border-b !border-line">
+              <a
+                href={row.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="!text-slate-300 hover:!text-white"
+                className="row-link !flex !items-center !justify-between !gap-4 !py-5 !text-[17px]"
               >
-                Télécharger CV
-              </Link>
-              <Link href={gmailComposeUrl} target="_blank" rel="noopener noreferrer" className="!text-slate-300 hover:!text-white">
-                Email
-              </Link>
-            </Space>
-          </Col>
-
-          <Col xs={24} md={8}>
-            <Space direction="vertical" size={6}>
-              <Title level={5} className="!mb-1 !text-white">
-                Contact
-              </Title>
-              <Link href={gmailComposeUrl} target="_blank" rel="noopener noreferrer" className="!text-slate-300 hover:!text-white">
-                {contactEmail}
-              </Link>
-              <Link
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="!text-slate-300 hover:!text-white"
-              >
-                +261 34 10 09 650
-              </Link>
-            </Space>
-          </Col>
-        </Row>
-
-        <Divider className="!my-7 !border-slate-700" />
-
-        <Text className="!block !text-center !text-slate-400">
-          © 2026 Tsilavina Henintsoa ANDRIAMAHAFALY. Tous droits réservés.
-        </Text>
+                <span className="row-title !transition-colors">{row.label}</span>
+                <span className="!flex !items-center !gap-2 !font-mono !text-sm !text-muted">
+                  {ROW_DETAILS[row.kind]}
+                  <span className="row-arrow" aria-hidden="true">
+                    {row.kind === "cv" ? "↓" : "↗"}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

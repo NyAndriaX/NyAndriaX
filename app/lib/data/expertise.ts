@@ -1,62 +1,62 @@
 /**
- * Expertise/Skills data
+ * Technical skills grouped by category
  */
 
-import { ExpertiseItem } from "../../types";
-import React from "react";
-import { SiReact } from "react-icons/si";
+import { SkillGroup } from "../../types";
 
-// Helper function to create expertise items with icons
-export const createExpertiseData = (): ExpertiseItem[] => [
+export const skillGroupsData: SkillGroup[] = [
   {
-    category: "Développement logiciel",
-    skills: ["Android", "iOS"],
-    icon: React.createElement(
-      "svg",
-      { className: "w-8 h-8 sm:w-10 sm:h-10", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" },
-      React.createElement("path", {
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        d: "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-      })
-    ),
-    description: "Expérience en programmation fonctionnelle et orientée objet : Python, JavaScript, TypeScript.",
-    underlineWord: "logiciel",
-    underlineColor: "#b7f",
+    id: "frontend",
+    title: "Développement Frontend",
+    icon: "frontend",
+    skills: ["React", "Vue.js", "Next.js", "Remix", "TypeScript", "JavaScript", "HTML/CSS", "Sass", "Redux"],
   },
   {
-    category: "Développement Frontend React, NextJS",
-    skills: ["React", "NextJS"],
-    icon: React.createElement(
-      "div",
-      { className: "text-white flex items-center justify-center" },
-      React.createElement(SiReact, { size: 32 })
-    ),
-    description: "Passionné par l'UI/UX avec plus de 3 ans d'expérience en HTML, CSS, JavaScript, React et NextJS.",
-    underlineWord: "Frontend",
-    underlineColor: "blue",
+    id: "backend",
+    title: "Développement Backend",
+    icon: "backend",
+    skills: ["Node.js", "NestJS", "Express", "Python", "PHP", "Laravel"],
   },
   {
-    category: "Développement React Native Android, iOS",
+    id: "mobile",
+    title: "Développement Mobile",
+    icon: "mobile",
     skills: ["React Native", "Flutter", "Android", "iOS"],
-    icon: React.createElement(
-      "svg",
-      { 
-        className: "w-8 h-8 sm:w-10 sm:h-10", 
-        fill: "currentColor", 
-        viewBox: "0 0 24 24",
-        xmlns: "http://www.w3.org/2000/svg"
-      },
-      React.createElement("path", {
-        d: "M13.5 0L21 3.5v17L13.5 24l-7.5-3.5v-17L13.5 0zm0 2.5L6.5 5v14l7 3.5 7-3.5V5l-7-2.5zM8 7.5l4 1.5v9l-4-1.5v-9zm8 0v9l-4 1.5V9l4-1.5z"
-      })
-    ),
-    description: "Compétent dans le développement d'applications mobiles hybrides et cross-platform avec React Native et Flutter.",
-    underlineWord: "React Native",
-    underlineColor: "orange",
+  },
+  {
+    id: "database",
+    title: "Bases de données",
+    icon: "database",
+    skills: ["PostgreSQL", "Prisma", "Supabase", "MongoDB", "MySQL", "Oracle", "TypeORM", "Redis"],
+  },
+  {
+    id: "cloud",
+    title: "DevOps & Cloud",
+    icon: "cloud",
+    skills: ["Docker", "AWS", "GCP", "Git", "Apache", "Nginx", "Kafka"],
+  },
+  {
+    id: "quality",
+    title: "Tests & Qualité",
+    icon: "quality",
+    skills: ["Jest", "Vitest", "Cypress", "Playwright"],
+  },
+  {
+    id: "wordpress",
+    title: "WordPress & Sécurité",
+    icon: "wordpress",
+    skills: ["WordPress", "Divi", "API REST WordPress", "WP-CLI", "Wordfence", "Sécurité WordPress", "SEO"],
+  },
+  {
+    id: "automation",
+    title: "Automatisation & IA",
+    icon: "automation",
+    skills: ["n8n", "Scraping Playwright", "Claude Code", "OpenAI", "Agents IA", "Chatwoot"],
+  },
+  {
+    id: "advanced",
+    title: "Technologies Avancées",
+    icon: "advanced",
+    skills: ["Stripe", "Shopify", "Microservices", "Agile"],
   },
 ];
-
-export const expertiseData = createExpertiseData();
-

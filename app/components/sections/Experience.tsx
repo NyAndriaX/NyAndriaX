@@ -1,134 +1,102 @@
-"use client";
-
-import { Card, Space, Tag, Timeline, Typography } from "antd";
+import { CSSProperties } from "react";
+import { experienceData } from "../../lib/data";
 import SectionLayout from "../layout/SectionLayout";
 
+/** Number of highlights shown before the native "see more" disclosure. */
+const VISIBLE_HIGHLIGHTS = 4;
+
 /**
- * Professional experience section with timeline layout.
+ * Professional experience presented like a git log: one entry per role, most recent first.
  */
 export default function Experience() {
-  const { Title, Paragraph, Text } = Typography;
-  const experiences = [
-    {
-      period: "Depuis octobre 2023",
-      role: "Software Engineer",
-      company: "Giraffes Studio - Full remote",
-      highlights: [
-        "Recherche, conception et gestion de programmes logiciels.",
-        "Test et évaluation de nouveaux programmes.",
-        "Modification de logiciels pour corriger les erreurs et améliorer les performances.",
-        "Déploiement d'outils logiciels, de processus et de métriques.",
-        "Direction de la programmation logicielle et du développement de la documentation.",
-        "Rédaction et implémentation de code.",
-        "Préparation de rapports sur les spécifications de projets de programmation, les activités ou le statut.",
-        "Consultation avec le personnel d'ingénierie pour évaluer les interfaces logiciel-matériel et développer des spécifications et exigences de performance.",
-      ],
-      skills: ["ReactJS", "NextJs", "React Native", "Flutter", "Python", "Shopify", "OpenAI", "NodeJs", "Javascript", "Typescript", "MongoDB", "Bubble.io", "webflow", "zapier"],
-    },
-    {
-      period: "D'août 2025 à septembre 2025",
-      role: "Software Developer",
-      company: "AutoDashboard - Full remote",
-      highlights: [
-        "Développement logiciel pour la solution SaaS AutoDashboard, spécialisée dans la simplification de la gestion après-vente automobile.",
-        "Conception et implémentation de fonctionnalités pour optimiser les processus des concessions automobiles, en remplaçant les tableurs Excel par une plateforme tout-en-un.",
-        "Gestion de programmes logiciels adaptés à la gestion des stocks, des réparations et du service client dans le secteur automobile.",
-        "Test et évaluation des fonctionnalités pour assurer une performance optimale et une intégration fluide.",
-        "Modification et optimisation du code pour corriger les erreurs et améliorer l'efficacité du logiciel.",
-        "Collaboration à la rédaction de documentation technique et à la définition des spécifications du projet.",
-      ],
-      skills: ["ReactJs", "React Native", "Flutter", "Django", "Figma"],
-    },
-    {
-      period: "De juin 2023 à novembre 2023",
-      role: "Software Developer",
-      company: "Club de ceos - Full remote",
-      highlights: [
-        "Conception et développement d'un site web responsive pour un club de leadership, créant une plateforme engageante dédiée aux membres pour favoriser les interactions, le networking et le développement personnel.",
-        "Leadership d'une équipe de développeurs pour la réalisation du projet, assurant une coordination efficace et une livraison dans les délais.",
-        "Développement full stack avec React et Next.js pour une interface utilisateur dynamique, rapide et SEO-friendly, intégré à une base de données MySQL pour une gestion sécurisée et efficace des profils membres, événements, ressources et contenus.",
-        "Optimisation pour la responsivité sur tous les appareils (mobile, tablette, desktop), améliorant l'accessibilité et l'expérience utilisateur globale.",
-        "Mise en place de fonctionnalités interactives telles que forums, calendriers d'événements et outils de collaboration pour renforcer l'engagement communautaire.",
-      ],
-      skills: ["ReactJs", "NextJS", "GCP", "Mysql"],
-    },
-    {
-      period: "De mars 2022 à février 2023",
-      role: "Web Developer",
-      company: "WevComFactory - Full remote",
-      highlights: [
-        "Conception et développement d'une landing page responsive pour un événement technologique au sein d'un projet SaaS, visant à promouvoir l'événement de manière impactante et à attirer un public ciblé.",
-        "Collaboration étroite avec l'équipe sur l'UI/UX pour concevoir un design attrayant, moderne et fonctionnel avec React et Material UI, intégrant des éléments visuels engageants et une structure intuitive.",
-        "Mise en œuvre de fonctionnalités interactives pour une expérience utilisateur fluide, incluant des sections dédiées aux inscriptions, à l'agenda, aux speakers et aux partenaires, avec une présentation claire et persuasive des contenus.",
-        "Optimisation pour la responsivité sur tous les appareils (mobile, tablette, desktop), garantissant une accessibilité optimale, une charge rapide et une compatibilité cross-browser.",
-        "Tests rigoureux et itérations basées sur des retours pour améliorer l'engagement utilisateur et maximiser les conversions liées à l'événement.",
-      ],
-      skills: ["React", "Material UI"],
-    },
-  ];
-
   return (
-    <SectionLayout
-      id="experience"
-      backgroundColor="#fff"
-      fullHeight={false}
-      autoHeight={false}
-      className="!relative !z-10 !h-auto !min-h-[78vh] !py-16 md:!py-20 lg:!py-24"
-    >
-      <div className="!mx-auto !w-full !max-w-7xl">
-        <Title level={2} className="!mb-14 !text-center !text-3xl !font-extrabold !text-[#5d64d6] sm:!text-4xl">
-          Expériences professionnelles
-        </Title>
+    <SectionLayout id="experience" index="03" title="Expériences" titleAccent="professionnelles">
+      <p className="!-mt-6 !mb-12 !font-mono !text-[13px] !text-subtle">$ git log --career --oneline</p>
 
-        <div className="!mx-auto !max-w-5xl">
-          <Timeline
-            mode="left"
-            className="experience-timeline"
-            items={experiences.map((experience, index) => ({
-              color: "#6f7be6",
-              children: (
-                <Card
-                  bordered={false}
-                  className="!rounded-2xl !bg-white !shadow-[0_10px_30px_rgba(15,23,42,0.08)]"
-                  styles={{ body: { padding: 28 } }}
-                >
-                  <Tag
-                    bordered={false}
-                    className="!mb-4 !rounded-full !bg-gradient-to-r !from-[#f06aa8] !to-[#a069f2] !px-4 !py-1.5 !text-[13px] !font-semibold !text-white"
+      <ol className="!border-t !border-line-strong">
+        {experienceData.map((experience) => {
+          const visibleHighlights = experience.highlights.slice(0, VISIBLE_HIGHLIGHTS);
+          const hiddenHighlights = experience.highlights.slice(VISIBLE_HIGHLIGHTS);
+
+          return (
+            <li
+              key={experience.id}
+              data-reveal
+              style={{ "--reveal-delay": "0ms" } as CSSProperties}
+              className="reveal !flex !flex-wrap !gap-x-14 !gap-y-6 !border-b !border-line !py-9"
+            >
+              <div className="!flex-[0_0_280px] !max-w-full">
+                <p className="!flex !items-center !gap-2.5 !font-mono !text-[13px] !text-muted">
+                  <span
+                    aria-hidden="true"
+                    className={`!h-2.5 !w-2.5 !rounded-full !border-2 ${
+                      experience.isCurrent ? "!border-accent !bg-accent" : "!border-line-strong !bg-background"
+                    }`}
+                  />
+                  {experience.period}
+                </p>
+                {experience.statusLabel ? (
+                  <p
+                    className={`!mt-3 !inline-block !rounded !border !px-2.5 !py-0.5 !font-mono !text-xs ${
+                      experience.isCurrent ? "!border-accent !text-accent" : "!border-line-strong !text-muted"
+                    }`}
                   >
-                    {experience.period}
-                  </Tag>
+                    {experience.statusLabel}
+                  </p>
+                ) : null}
+                <h3 className="!mt-4 !font-display !text-4xl !leading-[1.05] !tracking-tight">{experience.company}</h3>
+                <p className="!mt-2 !text-[15.5px] !font-medium">{experience.role}</p>
+                {experience.mode ? (
+                  <p className="!mt-1 !font-mono !text-[12.5px] !text-subtle">{experience.mode}</p>
+                ) : null}
+                {experience.note ? (
+                  <p className="!mt-3 !text-sm !leading-relaxed !text-muted">{experience.note}</p>
+                ) : null}
+              </div>
 
-                  <Title level={3} className="!mb-2 !text-[28px] !font-extrabold !leading-tight !text-slate-800 sm:!text-[30px]">
-                    {experience.role}
-                  </Title>
-                  <Paragraph className="!mb-4 !text-[17px] !font-medium !text-slate-600">{experience.company}</Paragraph>
+              <div className="!min-w-0 !flex-[1_1_440px]">
+                <ul className="!grid !gap-3 !text-[15.5px] !leading-[1.65] !text-muted">
+                  {visibleHighlights.map((highlight) => (
+                    <li key={highlight} className="!flex !gap-3.5">
+                      <span aria-hidden="true" className="!shrink-0 !font-mono !text-accent">
+                        +
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                  <ul className="!mb-5 !space-y-2 !pl-4 !text-[16px] !text-slate-600">
-                    {experience.highlights.map((highlight) => (
-                      <li key={highlight} className="!list-disc">
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
+                {hiddenHighlights.length > 0 ? (
+                  <details className="more !mt-4">
+                    <summary className="!font-mono !text-[13px] !text-accent">
+                      <span className="more-closed">▸ voir le détail ({hiddenHighlights.length} lignes de plus)</span>
+                      <span className="more-open">▾ masquer le détail</span>
+                    </summary>
+                    <ul className="!mt-4 !grid !gap-3 !text-[15.5px] !leading-[1.65] !text-muted">
+                      {hiddenHighlights.map((highlight) => (
+                        <li key={highlight} className="!flex !gap-3.5">
+                          <span aria-hidden="true" className="!shrink-0 !font-mono !text-accent">
+                            +
+                          </span>
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : null}
 
-                  <Space size={[8, 8]} wrap>
-                    {experience.skills.map((skill) => (
-                      <Tag
-                        key={`${index}-${skill}`}
-                        bordered={false}
-                        className="!rounded-full !bg-[#edf1ff] !px-3 !py-1 !text-[12px] !font-semibold !text-[#5a64d1]"
-                      >
-                        {skill}
-                      </Tag>
-                    ))}
-                  </Space>
-                </Card>
-              ),
-            }))}
-          />
-        </div>
-      </div>
+                <ul className="!mt-6 !flex !flex-wrap !gap-2">
+                  {experience.skills.map((skill) => (
+                    <li key={skill} className="tag tag-quiet">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </SectionLayout>
   );
 }
