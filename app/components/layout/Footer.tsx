@@ -7,7 +7,7 @@ import LocalTime from "../ui/LocalTime";
 export default function Footer() {
   return (
     <footer className="!border-t !border-line-strong !bg-panel">
-      <div className="!mx-auto !flex !min-h-11 !w-full !max-w-[1200px] !flex-wrap !items-center !justify-between !gap-x-7 !gap-y-2 !px-5 !py-3 !font-mono !text-[12.5px] !text-subtle sm:!px-8 lg:!px-12">
+      <div className="!mx-auto !flex !min-h-11 !w-full !max-w-[1200px] !flex-wrap !items-center !justify-between !gap-x-7 !gap-y-2 !px-5 !pb-20 !pt-3 !font-mono !text-[12.5px] !text-subtle sm:!px-8 sm:!pb-3 lg:!px-12">
         <span className="!flex !items-center !gap-5">
           <span className="!flex !items-center !gap-2 !text-accent">
             <FiGitBranch aria-hidden="true" />

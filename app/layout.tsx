@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import StructuredData from "./components/seo/StructuredData";
+import BackToTop from "./components/ui/BackToTop";
 import { GOOGLE_SITE_VERIFICATION, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "./lib/site";
 
 const inter = Inter({
@@ -97,6 +98,7 @@ export default function RootLayout({
       <body className="antialiased">
         <StructuredData />
         {children}
+        <BackToTop />
       </body>
     </html>
   );
